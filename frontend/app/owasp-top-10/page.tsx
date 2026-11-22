@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { owaspTopics } from "../../lib/owaspTop10";
 
@@ -26,7 +25,7 @@ export default function OwaspTop10Page() {
 
           <h1 className="mt-7 text-4xl font-bold tracking-tight sm:text-5xl">
             OWASP Top 10{" "}
-            <span className="text-cyan-300">2025</span>
+            <span className="text-cyan-300">2026</span>
           </h1>
 
           <p className="mt-4 max-w-3xl text-slate-300">
@@ -91,7 +90,7 @@ export default function OwaspTop10Page() {
               rel="noopener noreferrer"
               className="text-cyan-300 underline underline-offset-4"
             >
-              OWASP Top 10:2025
+              OWASP Top 10:2026
             </a>
             . Die Erklärungen wurden vereinfacht.
           </p>
