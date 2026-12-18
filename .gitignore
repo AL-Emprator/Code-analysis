@@ -2,6 +2,12 @@
 *.db
 *.sqlite
 *.sqlite3
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Backup-Dateien
+*.bak
 
 # Python environments
 .venv/

@@ -23,6 +23,9 @@ from app.models.user import User
 
 from app.api.github import router as github_router
 
+from app.models.local_credential import LocalCredential
+from app.api.local_auth import router as local_auth_router
+
 Base.metadata.create_all(bind=engine)
 
 
@@ -37,6 +40,7 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
+app.include_router(local_auth_router)
 app.include_router(analysis_router)
 app.include_router(github_router)
 

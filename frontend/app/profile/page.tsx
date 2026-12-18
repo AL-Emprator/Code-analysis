@@ -104,7 +104,8 @@ export default function ProfilePage() {
             getCurrentUser(),
             getMyAnalysisJobs(),
             getMyAnalysisStats(),
-            getGitHubRepositories(),
+            // Local accounts do not yet have a GitHub access token.
+            getGitHubRepositories().catch(() => ({ repositories: [] })),
           ]);
 
         if (!currentUserResponse.authenticated) {

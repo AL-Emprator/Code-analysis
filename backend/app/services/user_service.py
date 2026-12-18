@@ -54,6 +54,14 @@ def find_or_create_github_user(
         return user
 
 # Wenn kein Benutzer mit der angegebenen GitHub-ID gefunden wird, wird ein neuer Benutzer erstellt.
+    # Avoid an unhandled unique-email database exception and never auto-link
+    # separate accounts using only a provider-supplied email.
+    if email and database.scalar(select(User.id).where(User.email == email)) is not None:
+        raise ValueError(
+            "Diese E-Mail-Adresse ist bereits registriert. "
+            "Bitte melde dich mit der vorhandenen Anmeldemethode an."
+        )
+
     user = User(
         github_id=github_id_string,
         github_login=github_login,
